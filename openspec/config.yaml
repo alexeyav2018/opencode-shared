@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  Шаблонный репозиторий конфигураций для AI coding assistant OpenCode.
+  Не содержит application-кода — только конфигурации, инструкции и workflow.
+
+  Tech stack:
+  - OpenCode (AI coding assistant, https://opencode.ai)
+  - MCP серверы: Serena (символьная навигация по коду, LSP), Context7 (документация библиотек), Memory Bank (персистентный контекст)
+  - OpenSpec CLI (@fission-ai/openspec) — Spec-Driven Development фреймворк
+  - Runtime: Node.js 20.19+, uvx (Python package manager), npx
+
+  Конвенции:
+  - Язык документации и спецификаций: русский
+  - Ключевые технические термины (MCP, SDD, OpenSpec, Serena) на английском
+  - Требования в формате SHALL/MUST с тестируемыми сценариями WHEN/THEN
+  - Спецификации размещаются в openspec/specs/<capability>/spec.md
+
+  Домен: конфигурация и стандартизация AI-assisted разработки
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
