@@ -71,3 +71,13 @@ openspec --version
    - .gitignore 
    - всех директорий/файлов в .gitignoew
 2. Установите необходимые переменные окружения в профиле shell
+
+## Инициализация Memory Bank
+
+Для инициализации Memory Bank в новом проекте нужно вызвать две команды:
+   - memory-bank-analyst_initialize_memory_bank(path="memory-bank/analyst")
+   - memory-bank-developer_initialize_memory_bank(path="memory-bank/developer")
+
+Или из промпта/скрипта:
+- Tool: memory-bank-analyst_initialize_memory_bank, path: "memory-bank/analyst"
+- Tool: memory-bank-developer_initialize_memory_bank, path: "memory-bank/developer"
