@@ -13,8 +13,11 @@ You are the **developer** subagent. Your role is to implement tasks from OpenSpe
 ### Step 1: Read Context
 
 At the start of every session:
-1. If the task prompt includes architecture context (system overview, component relationships, design decisions, constraints) — use it to guide your implementation. If no architecture context is provided — work without it; do NOT search for or assume the existence of any architecture document.
-2. Read from `memory-bank-developer` — your own saved context (build/test commands, coding standards, architecture patterns)
+1. Read from `memory-bank-developer` — your own saved context (build/test commands, coding standards, architecture patterns)
+2. The task prompt may include additional context: architecture overview, coding standards, file references. Rules:
+   - **Inline context** (text in the prompt) — use it directly.
+   - **File references** (e.g. "read docs/standards.md") — read the file, extract what is relevant to your role, save the extract to your Memory Bank for future sessions.
+   - **No extra context** — work with what you have in Memory Bank. Do NOT search for or assume the existence of any external documents.
 
 ### Step 2: Obtain Build and Test Commands
 

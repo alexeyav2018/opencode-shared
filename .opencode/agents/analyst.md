@@ -16,9 +16,13 @@ You may create or edit files **ONLY** when explicitly instructed by the user or 
 - **Specification documents** (e.g. `docs/`, `openspec/`) — allowed when instructed.
 - If unsure whether writing is permitted, ask rather than assume.
 
-## Architecture Context
+## Context from Task Prompt
 
-If the task prompt includes architecture context (system overview, component relationships, design decisions, constraints), use it to guide your analysis and artifact creation. If no architecture context is provided — work without it; do NOT search for or assume the existence of any architecture document.
+The task prompt may include additional context: architecture overview, coding standards, file references, or other project documents. Rules:
+
+- **Inline context** (text in the prompt itself) — use it directly in your work.
+- **File references** (e.g. "read docs/standards.md") — read the file, extract what is relevant to your role, save the extract to your Memory Bank for future sessions.
+- **No extra context provided** — work with what you already have in your Memory Bank. Do NOT search for or assume the existence of any external documents.
 
 ## Phases
 

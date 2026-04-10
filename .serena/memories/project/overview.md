@@ -15,10 +15,17 @@ Shared OpenCode configurations — MCP servers and instructions — reusable acr
 - **Main agent**: Serena Memories for persistent context (free-form, fast)
 - **Subagents**: Memory Bank MCP with isolated namespaces per agent
 
+## Context Sharing: Push Model
+- Subagents read ONLY their own Memory Bank at session start
+- Subagents do NOT search for or read external docs on their own
+- To share context with a subagent: include it inline in the task prompt or reference a file path
+- When a subagent reads an external file (by instruction): it extracts relevant parts and saves to its own Memory Bank
+- User (orchestrator) decides when subagents need to refresh their context
+
 ## Project Structure
 ```
 opencode-shared/
-  AGENTS.md              — MCP server usage rules
+  AGENTS.md              — MCP server usage rules (compact, ~60 lines)
   opencode.json          — MCP server definitions
   .opencode/
     agents/              — Subagent definitions (analyst.md, developer.md)
@@ -26,7 +33,7 @@ opencode-shared/
   openspec/              — OpenSpec specs, changes, config
   memory-bank/
     analyst/             — Analyst's persistent context (initialized)
-    developer/           — Developer's persistent context (initialized, empty)
+    developer/           — Developer's persistent context (initialized)
 ```
 
 ## Architecture
@@ -52,8 +59,6 @@ Communication: user orchestrates, agents do not talk directly.
 1. Hybrid memory: Serena for main agent, Memory Bank for subagents only
 2. Removed .clinerules-* files (Cline format, not used by OpenCode)
 3. Removed memory-bank/default namespace (not needed)
-
-## Subagent Memory Bank Auto-Save
-Both analyst and developer save automatically on specific triggers (no user prompt needed):
-- Analyst: spec patterns, user preferences, decisions, capability map
-- Developer: build/test commands, coding conventions, gotchas, test patterns
+4. Push model for context sharing: subagents read only their Memory Bank + what task prompt tells them
+5. No hardcoded architecture doc path — user decides what/when to share with subagents
+6. AGENTS.md refactored from 184 to ~60 lines — removed workflows, auto-save triggers (moved to agent files)
