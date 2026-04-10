@@ -1,5 +1,14 @@
 # MCP Server Usage Rules
 
+## Session Start Protocol
+
+At the beginning of every session, the main agent MUST:
+1. Call `serena_list_memories` to get all available memories
+2. Call `serena_read_memory` for **every** memory returned — no exceptions
+3. Use the loaded context throughout the session
+
+This is mandatory. Do not skip or defer memory reading. Do not selectively read — read ALL memories.
+
 ## Available Servers
 
 | Server | Purpose | Key Tools |

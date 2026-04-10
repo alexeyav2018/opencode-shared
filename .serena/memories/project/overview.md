@@ -12,8 +12,8 @@ Shared OpenCode configurations — MCP servers and instructions — reusable acr
 - **Python** — via uvx for Serena
 
 ## Memory Strategy: Hybrid
-- **Main agent**: Serena Memories for persistent context (free-form, fast)
-- **Subagents**: Memory Bank MCP with isolated namespaces per agent
+- **Main agent**: Serena Memories for persistent context (free-form, fast). At session start: `list_memories` → `read_memory` for ALL memories — mandatory protocol in AGENTS.md.
+- **Subagents**: Memory Bank MCP with isolated namespaces per agent. At session start: read ALL Memory Bank files from their own namespace.
 
 ## Context Sharing: Push Model
 - Subagents read ONLY their own Memory Bank at session start
