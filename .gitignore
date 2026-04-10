@@ -2,3 +2,5 @@
 .idea
 .clinerules-*
 tmp/
+AGENTS.md.*
+opencode.json.*

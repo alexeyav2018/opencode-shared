@@ -51,7 +51,7 @@
 
 #### Scenario: Чтение контекста при старте
 - **WHEN** analyst начинает работу
-- **THEN** он MUST прочитать `memory-bank/default/` (общий контекст) и `memory-bank/analyst/` (ролевой контекст)
+- **THEN** он MUST прочитать `memory-bank/analyst/` (ролевой контекст) и, если в задаче предоставлен архитектурный контекст, учесть его в работе
 
 #### Scenario: Сохранение решений
 - **WHEN** analyst завершает фазу (explore, propose или archive)

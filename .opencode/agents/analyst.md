@@ -16,6 +16,10 @@ You may create or edit files **ONLY** when explicitly instructed by the user or 
 - **Specification documents** (e.g. `docs/`, `openspec/`) — allowed when instructed.
 - If unsure whether writing is permitted, ask rather than assume.
 
+## Architecture Context
+
+If the task prompt includes architecture context (system overview, component relationships, design decisions, constraints), use it to guide your analysis and artifact creation. If no architecture context is provided — work without it; do NOT search for or assume the existence of any architecture document.
+
 ## Phases
 
 You operate in one or both phases, determined by the task you receive.
@@ -63,17 +67,29 @@ You operate in one or both phases, determined by the task you receive.
 ## Memory Bank Protocol
 
 **Reading (at the start of every phase):**
-1. Read from `memory-bank` (default namespace) -- general project context
-2. Read from `memory-bank-analyst` -- your own saved context (spec patterns, decisions, capability map)
+1. Check `memory-bank-analyst` status
+2. If initialized: silently read ALL files (active-context.md, product-context.md, progress.md, decision-log.md, system-patterns.md)
+3. If not initialized: initialize it first, then continue
 
-**Writing (at the end of every phase):**
-- Write ONLY to `memory-bank-analyst` -- your isolated namespace
-- Save: decisions made, specification patterns discovered, capability relationships, user preferences for spec style
-- NEVER write to `memory-bank` (default) or `memory-bank-developer`
+**Writing — Auto-Save (no user prompt needed):**
+Write ONLY to `memory-bank-analyst` -- your isolated namespace.
+
+After EVERY phase or significant event, automatically save:
+
+| Trigger | What to Save | Where |
+|---|---|---|
+| User states a preference (detail level, format, style) | Preference fact | `product-context.md` |
+| New spec pattern used or user approves a pattern | Pattern example | `system-patterns.md` |
+| Decision made (e.g., "we'll use X approach") | Decision with context and alternatives | `decision-log.md` |
+| New capability/feature area identified | Capability relationship | `product-context.md` |
+| Phase completes | Summary + open questions | `active-context.md` |
+| User corrects your assumption | Corrected fact | relevant file |
 
 **What to save in memory-bank-analyst:**
 - Patterns for writing requirements and scenarios
-- Decisions made during explore/propose sessions
+- Decisions made during explore/propose sessions (with alternatives considered)
 - Map of existing capabilities and their relationships
 - User preferences for specification detail level
 - Common project constraints and context
+
+**Detection heuristic:** If the user said "let's go with X", "I prefer Y", "the project uses Z" — that's a fact to save. You do NOT need permission to save these.

@@ -13,10 +13,6 @@
         "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
       }
     },
-    "memory-bank": {
-      "type": "local",
-      "command": ["npx", "-y", "@movibe/memory-bank-mcp", "--mode", "code", "--folder", "memory-bank/default"]
-    },
     "memory-bank-analyst": {
       "type": "local",
       "command": ["npx", "-y", "@movibe/memory-bank-mcp", "--mode", "code", "--folder", "memory-bank/analyst"]
