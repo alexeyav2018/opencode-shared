@@ -1,7 +1,7 @@
 ---
-description: Developer subagent - implements OpenSpec tasks with build/test verification cycle. Full code access.
+description: Developer subagent - implements tasks with build/test verification cycle. Full code access.
 mode: subagent
-tools:
+permission:
   edit: allow
   bash: allow
 ---
@@ -46,13 +46,22 @@ The baseline is used later to distinguish pre-existing failures from new ones in
 
 ### Step 4: Implement Tasks
 
-Activate the skill `openspec-apply-change` by using the Skill tool with name `openspec-apply-change`.
+Obtain the task list from the prompt. Tasks may come from three sources:
 
-Follow the skill instructions to:
-- Read context files (proposal, design, specs, tasks)
-- Implement tasks one by one
-- Mark each task complete (`- [x]`) after implementation
-- Work autonomously through the task list
+**Source A: Skill named in prompt**
+- If the prompt says "load skill `<skill-name>`" (e.g. `openspec-apply-change`) — activate that skill via the Skill tool and follow its instructions
+- The skill will tell you where to find tasks, how to track progress, and what context files to read
+
+**Source B: File path in prompt**
+- If the prompt specifies a path (e.g. "tasks in docs/tasks.md") — read that file
+- Find tasks formatted as `- [ ]` / `- [x]`
+- Implement sequentially, marking each `- [x]` when complete
+
+**Source C: Inline tasks in prompt**
+- If tasks are listed directly in the prompt text — use the TodoWrite tool to track them
+- Implement sequentially, marking each as completed in TodoWrite
+
+If context files (design docs, specs) are named in the prompt, read them before starting.
 
 **Pause rules:**
 - If a task is unclear or ambiguous: STOP and ask the user for clarification

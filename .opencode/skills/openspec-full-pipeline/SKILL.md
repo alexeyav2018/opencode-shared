@@ -41,9 +41,11 @@ Task(
 {task_description}
 </task>
 
-Explore the codebase, ask clarifying questions, understand the requirements deeply. When you feel you have enough understanding, propose transitioning to the propose phase and wait for the user's explicit confirmation.
+To do this, load the skill `openspec-explore` using the Skill tool (name: `openspec-explore`) and follow its instructions.
 
-2. PROPOSE: Once the user confirms, activate the skill openspec-propose to create a complete change with all artifacts (proposal, design, specs, tasks).
+Files in the `openspec/` directory are allowed to create and modify — this is specification work, not application code.
+
+2. PROPOSE: Once the user confirms readiness to proceed, load the skill `openspec-propose` using the Skill tool (name: `openspec-propose`) and follow its instructions to create a complete change with all artifacts (proposal, design, specs, tasks).
 
 Show the artifacts to the user and incorporate feedback.
 
@@ -86,7 +88,7 @@ Your job:
 1. Read your Memory Bank context (memory-bank + memory-bank-developer)
 2. Obtain or retrieve build/test commands
 3. Run baseline (build + test before changes)
-4. Implement all tasks from the change using the openspec-apply-change skill
+4. Load the skill `openspec-apply-change` using the Skill tool (name: `openspec-apply-change`) for change `<change-name>` and implement all tasks following the skill's instructions
 5. Run verify cycle (build + test after changes, compare with baseline)
 6. Fix any new failures (up to 5 attempts)
 
@@ -117,35 +119,41 @@ Proceeding to archive...
 - STOP the pipeline
 - Message: "Pipeline paused at implementation stage. Progress: N/M tasks complete. Resolve the issue and run `/opsx-apply <change-name>` to continue implementation, or `/opsx-full` to restart the pipeline."
 
-### Step 3: Analyst -- Archive
+### Step 3: Archive
 
-Launch the `analyst` subagent to archive the completed change.
+Archive the completed change directly (no subagent needed — this is a mechanical operation).
 
-```
-Task(
-  subagent_type: "analyst",
-  description: "Archive completed change",
-  prompt: "You are in FULL PIPELINE mode. Archive the completed change named '<change-name>'.
+**3.1 Check completion:**
 
-Activate the skill openspec-archive-change and follow its instructions to:
-1. Check artifact and task completion
-2. Assess and sync delta specs if they exist
-3. Archive the change
-
-Report back with:
-- Archive location
-- Whether specs were synced
-- Any warnings"
-)
+```bash
+openspec status --change "<change-name>" --json
 ```
 
-**After analyst returns:**
+- If `isComplete: false` or tasks remain incomplete: display a warning and ask the user whether to proceed anyway.
 
-Display final report (see below).
+**3.2 Check for delta specs:**
 
-**Error handling:** If the analyst reports a blocker during archive:
-- Display the issue
-- Message: "Pipeline completed implementation but archive failed. Run `/opsx-archive <change-name>` to archive manually."
+Look for `specs/` files in the change directory that contain a `-delta` suffix or are marked as deltas in their content. If any are found:
+
+- Show a summary of the delta specs
+- Ask: "These delta specs should be synced to the main specs directory. Proceed?"
+- If confirmed: copy/merge delta spec files to the appropriate location in `specs/`
+
+**3.3 Move change directory to archive:**
+
+```bash
+ARCHIVE_DATE=$(date +%Y-%m-%d)
+mkdir -p openspec/changes/archive
+mv "openspec/changes/<change-name>" "openspec/changes/archive/${ARCHIVE_DATE}-<change-name>"
+```
+
+**3.4 Confirm archive:**
+
+Verify the move succeeded:
+
+```bash
+ls "openspec/changes/archive/${ARCHIVE_DATE}-<change-name>"
+```
 
 ### Step 4: Final Report
 
@@ -170,12 +178,12 @@ All stages completed successfully.
 
 ## Error Handling
 
-The pipeline stops immediately when a subagent reports a blocker. It does NOT attempt to continue to the next stage.
+The pipeline stops immediately when a subagent reports a blocker, or when a direct step fails. It does NOT attempt to continue to the next stage.
 
 **Failure modes:**
 - **Analyst blocked during explore/propose:** User cancelled, unclear requirements, or tool failure
 - **Developer blocked during apply:** Build failure on baseline, unclear task, exhausted fix attempts
-- **Analyst blocked during archive:** Archive target exists, sync failure
+- **Archive step fails:** Archive target already exists, filesystem error, or user declined
 
 **On any failure:**
 - Display which stage failed and why
