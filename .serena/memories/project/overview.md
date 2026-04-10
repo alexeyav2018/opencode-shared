@@ -6,20 +6,21 @@ Shared OpenCode configurations — MCP servers and instructions — reusable acr
 ## Tech Stack
 - **OpenCode** — AI coding assistant framework
 - **OpenSpec CLI** — Spec-Driven Development workflow (Node.js 20.19+ required)
-- **Serena MCP** — LSP-based symbolic code navigation
+- **Serena MCP** — LSP-based symbolic code navigation and agent memory
 - **Context7 MCP** — up-to-date library documentation
-- **Memory Bank MCP** — persistent context for subagents only (analyst, developer)
 - **Python** — via uvx for Serena
 
-## Memory Strategy: Hybrid
-- **Main agent**: Serena Memories for persistent context (free-form, fast). At session start: `list_memories` → `read_memory` for ALL memories — mandatory protocol in AGENTS.md.
-- **Subagents**: Memory Bank MCP with isolated namespaces per agent. At session start: read ALL Memory Bank files from their own namespace.
+## Memory Strategy: Serena for All
+- All agents (main + subagents) use Serena Memories for persistent context.
+- Main agent: at session start, list all memories → read all.
+- Subagents: each has a dedicated memory file (`analyst/notes`, `developer/notes`). Read own memory at session start.
+- `serena_list_memories` blocked for subagents via YAML permissions.
 
 ## Context Sharing: Push Model
-- Subagents read ONLY their own Memory Bank at session start
+- Subagents read ONLY their own Serena memory at session start
 - Subagents do NOT search for or read external docs on their own
 - To share context with a subagent: include it inline in the task prompt or reference a file path
-- When a subagent reads an external file (by instruction): it extracts relevant parts and saves to its own Memory Bank
+- When a subagent reads an external file (by instruction): it extracts relevant parts and saves to its own Serena memory
 - User (orchestrator) decides when subagents need to refresh their context
 
 ## Project Structure
@@ -31,9 +32,6 @@ opencode-shared/
     agents/              — Subagent definitions (analyst.md, developer.md)
     skills/              — OpenSpec skills (explore, propose, apply, archive, full-pipeline)
   openspec/              — OpenSpec specs, changes, config
-  memory-bank/
-    analyst/             — Analyst's persistent context (initialized)
-    developer/           — Developer's persistent context (initialized)
 ```
 
 ## Architecture
@@ -46,7 +44,7 @@ Communication: user orchestrates, agents do not talk directly.
 ## Language
 - Project documentation: Russian
 - OpenSpec artifacts: English
-- Memory Bank files: English
+- Serena Memories: English
 
 ## OpenSpec Workflow
 - `/opsx-explore` — interactive problem exploration
@@ -56,9 +54,9 @@ Communication: user orchestrates, agents do not talk directly.
 - `/opsx-full` — full pipeline (explore + propose + apply + verify + archive)
 
 ## Key Decisions (2026-04-10)
-1. Hybrid memory: Serena for main agent, Memory Bank for subagents only
+1. Single memory system: Serena Memories for all agents (main + subagents)
 2. Removed .clinerules-* files (Cline format, not used by OpenCode)
-3. Removed memory-bank/default namespace (not needed)
-4. Push model for context sharing: subagents read only their Memory Bank + what task prompt tells them
+3. Removed memory-bank/ directory (Memory Bank MCP deleted)
+4. Push model for context sharing: subagents read only their own Serena memory + what task prompt tells them
 5. No hardcoded architecture doc path — user decides what/when to share with subagents
 6. AGENTS.md refactored from 184 to ~60 lines — removed workflows, auto-save triggers (moved to agent files)

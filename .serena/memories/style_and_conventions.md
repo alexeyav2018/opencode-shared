@@ -12,11 +12,6 @@
 - Agent/skill definitions are in English
 - AGENTS.md (MCP rules) is in English
 
-## Memory Bank Namespaces
-- `memory-bank/analyst/` — analyst subagent (isolated)
-- `memory-bank/developer/` — developer subagent (isolated)
-- No default/shared namespace — removed
-
 ## Agent Permissions
 - Analyst: edit=allow, bash=allow (but file restrictions: read-only for source code)
 - Developer: edit=allow, bash=allow (full access)
