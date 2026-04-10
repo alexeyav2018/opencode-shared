@@ -48,7 +48,7 @@ This is mandatory. Do not skip or defer memory reading. Do not selectively read 
 
 | Subagent | Role | Memory Bank |
 |----------|------|-------------|
-| **analyst** | Explore, propose, archive. Read-only code access. | `memory-bank/analyst/` |
+| **analyst** | Explore, propose, archive. Read-only Serena code navigation (`find_symbol`, `get_symbols_overview`, `find_referencing_symbols`, `search_for_pattern`, `list_dir`, `find_file`). Structured questions via `question` tool. | `memory-bank/analyst/` |
 | **developer** | Implement with build/test verification. Full code access. | `memory-bank/developer/` |
 
 **Rules:**

@@ -38,7 +38,7 @@ opencode-shared/
 
 ## Architecture
 Multi-agent system with two subagents:
-- **Analyst**: read-only code access, creates specs/proposals, archives changes
+- **Analyst**: read-only Serena code navigation (find_symbol, get_symbols_overview, find_referencing_symbols, search_for_pattern, list_dir, find_file), structured questions via question tool, mandatory checkpoints between phases, creates specs/proposals, archives changes
 - **Developer**: full code access, implements tasks, runs build/test verification
 
 Communication: user orchestrates, agents do not talk directly.
